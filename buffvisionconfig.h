@@ -9,8 +9,8 @@ namespace BuffVisionConfig
 constexpr int FULL_HD_WIDTH  = 1920;
 constexpr int FULL_HD_HEIGHT = 1080;
 
-constexpr int FULL_HD_CROP_WIDTH  = 25;
-constexpr int FULL_HD_CROP_HEIGHT = 15;
+constexpr int FULL_HD_CROP_WIDTH  = 28;
+constexpr int FULL_HD_CROP_HEIGHT = 20;
 
 
 constexpr int TWO_K_WIDTH  = 2560;
