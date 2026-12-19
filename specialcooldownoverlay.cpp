@@ -1407,6 +1407,16 @@ void SpecialCooldownOverlay::activateKey(
             continue;
         }
 
+        // If this cooldown is already running, only restart it when
+        // the per-cooldown option explicitly allows it.
+        if(
+            m_states[i].active &&
+            !configuration.restartWhileActive
+            )
+        {
+            continue;
+        }
+
 
         m_states[i].remainingMilliseconds =
             configuration.cooldown *

@@ -367,6 +367,30 @@ void SpecialCooldownConfigWindow::addSpecialCooldown()
         loopCheckBox
         );
 
+    // ========================================================
+    // RESTART WHILE ACTIVE
+    // ========================================================
+
+    QCheckBox *restartWhileActiveCheckBox =
+        new QCheckBox(
+            "Consenti riavvio se il cooldown è già attivo",
+            &dialog
+            );
+
+    restartWhileActiveCheckBox->setChecked(
+        true
+        );
+
+    restartWhileActiveCheckBox->setToolTip(
+        "Se attivo, premere nuovamente un tasto accettato\n"
+        "fa ripartire il countdown dalla durata iniziale."
+        );
+
+    formLayout->addRow(
+        restartWhileActiveCheckBox
+        );
+
+
 
     mainLayout->addLayout(
         formLayout
@@ -574,6 +598,9 @@ void SpecialCooldownConfigWindow::addSpecialCooldown()
     const bool loop =
         loopCheckBox->isChecked();
 
+    const bool restartWhileActive =
+        restartWhileActiveCheckBox->isChecked();
+
 
     // ========================================================
     // VALIDAZIONE
@@ -636,6 +663,9 @@ void SpecialCooldownConfigWindow::addSpecialCooldown()
         cooldown;
     configuration.loop =
         loop;
+
+    configuration.restartWhileActive =
+        restartWhileActive;
 
 
     configuration.position =
@@ -960,6 +990,30 @@ void SpecialCooldownConfigWindow::editSpecialCooldown(
         loopCheckBox
         );
 
+    // ========================================================
+    // RESTART WHILE ACTIVE
+    // ========================================================
+
+    QCheckBox *restartWhileActiveCheckBox =
+        new QCheckBox(
+            "Consenti riavvio se il cooldown è già attivo",
+            &dialog
+            );
+
+    restartWhileActiveCheckBox->setChecked(
+        configuration.restartWhileActive
+        );
+
+    restartWhileActiveCheckBox->setToolTip(
+        "Se attivo, premere nuovamente un tasto accettato\n"
+        "fa ripartire il countdown dalla durata iniziale."
+        );
+
+    formLayout->addRow(
+        restartWhileActiveCheckBox
+        );
+
+
 
     mainLayout->addLayout(
         formLayout
@@ -1167,6 +1221,9 @@ void SpecialCooldownConfigWindow::editSpecialCooldown(
     const bool loop =
         loopCheckBox->isChecked();
 
+    const bool restartWhileActive =
+        restartWhileActiveCheckBox->isChecked();
+
 
     // ========================================================
     // VALIDAZIONE
@@ -1226,6 +1283,9 @@ void SpecialCooldownConfigWindow::editSpecialCooldown(
         cooldown;
     configuration.loop =
         loop;
+
+    configuration.restartWhileActive =
+        restartWhileActive;
 
 
     m_configurations[row] =

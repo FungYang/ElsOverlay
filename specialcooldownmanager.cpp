@@ -170,6 +170,12 @@ void SpecialCooldownManager::load()
                         false
                         ).toBool();
 
+        configuration.restartWhileActive =
+            settings.value(
+                        prefix + "restartWhileActive",
+                        true
+                        ).toBool();
+
 
         // ====================================================
         // POSITION
@@ -356,6 +362,11 @@ void SpecialCooldownManager::save() const
         settings.setValue(
             "loop",
             configuration.loop
+            );
+
+        settings.setValue(
+            "restartWhileActive",
+            configuration.restartWhileActive
             );
 
 

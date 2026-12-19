@@ -31,6 +31,10 @@ struct SpecialCooldownConfiguration
     // tasto Reset. Ripremere il tasto lo riallinea (riparte da capo).
     // Default false: le vecchie configurazioni non cambiano.
     bool loop = false;
+
+    // If true, pressing an accepted key can restart an active cooldown.
+    // Default true preserves the behavior of existing configurations.
+    bool restartWhileActive = true;
 };
 
 
