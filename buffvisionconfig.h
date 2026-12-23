@@ -20,14 +20,23 @@ constexpr int TWO_K_CROP_WIDTH  = 32;
 constexpr int TWO_K_CROP_HEIGHT = 18;
 
 
+// Vale per tutti i monitor alti 1440 pixel e larghi almeno 2560
+// (2560x1440, ultrawide 3440x1440, ...).
+inline bool is2K(
+    const QSize &screenSize
+    )
+{
+    return
+        screenSize.height() == TWO_K_HEIGHT &&
+        screenSize.width() >= TWO_K_WIDTH;
+}
+
+
 inline QSize cropSizeForScreen(
     const QSize &screenSize
     )
 {
-    if(
-        screenSize.width() == TWO_K_WIDTH &&
-        screenSize.height() == TWO_K_HEIGHT
-        )
+    if(is2K(screenSize))
     {
         return QSize(
             TWO_K_CROP_WIDTH,
@@ -41,16 +50,6 @@ inline QSize cropSizeForScreen(
         FULL_HD_CROP_WIDTH,
         FULL_HD_CROP_HEIGHT
         );
-}
-
-
-inline bool is2K(
-    const QSize &screenSize
-    )
-{
-    return
-        screenSize.width() == TWO_K_WIDTH &&
-        screenSize.height() == TWO_K_HEIGHT;
 }
 
 }

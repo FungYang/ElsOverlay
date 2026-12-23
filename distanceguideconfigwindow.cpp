@@ -3,6 +3,8 @@
 #include "distanceguidegroup.h"
 #include "distanceguidegroupconfigwindow.h"
 
+#include <QGuiApplication>
+#include <QScreen>
 #include <QCloseEvent>
 #include <QColorDialog>
 #include <QHBoxLayout>
@@ -1836,7 +1838,7 @@ void DistanceGuideConfigWindow::fixCharacterCenter()
 
     m_characterCenterLine->resize(
         5,
-        1080
+        QGuiApplication::primaryScreen()->size().height()
         );
 
     m_characterCenterLine->setConfigurationMode(
@@ -1988,7 +1990,7 @@ void DistanceGuideConfigWindow::configureGuide(
 
         m_configurationLine->resize(
             5,
-            1080
+            QGuiApplication::primaryScreen()->size().height()
             );
 
         m_configurationLine->setConfigurationMode(
