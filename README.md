@@ -1,5 +1,7 @@
 # ElsOverlay
 
+ATTENTION IF HDR is enabled it won't work, you have to disable it.
+
 ElsOverlay is a customizable, external overlay for Elsword that displays skill cooldowns, buffs, Transcendence, Atma, visual trackers and distance guides directly on top of the game.
 
 It runs entirely outside the game. It uses global keyboard input, screen capture and on-screen image recognition, including template matching and ONNX/YOLO detection.
